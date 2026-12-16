@@ -12,5 +12,6 @@ import com.example.dtoDemo.entity.student;
 public interface studentRepository extends JpaRepository<student, Long> {
     Optional<student> findByIdAndIsDeletedIsFalse(Long id);
     List<student> findByIsDeletedIsFalse();
+    Boolean existsByEmail(String email);
 
 }

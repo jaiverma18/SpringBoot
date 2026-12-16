@@ -1,10 +1,19 @@
 package com.example.dtoDemo.DTO;
 
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+
 public class StudentCreateRequestDTO {
+    @NotBlank(message="Name cannot be blank")
     private String name;
+    @NotBlank(message="Email cannot be blank")
+    @Email(message="Email should be valid")
     private String email;
+    @Min(value=18, message="Age must be at least 18")
     private int age;
     private String room;
+    @NotBlank(message="Subject cannot be blank")
     private String subject;
     public String getName() {
         return name;

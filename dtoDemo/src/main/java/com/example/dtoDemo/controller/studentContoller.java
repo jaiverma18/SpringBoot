@@ -2,6 +2,7 @@ package com.example.dtoDemo.controller;
 
 import java.util.List;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -19,6 +20,8 @@ import com.example.dtoDemo.DTO.StudentCreateResponseDTO;
 import com.example.dtoDemo.DTO.StudentUpdateRequestDTO;
 import com.example.dtoDemo.entity.student;
 import com.example.dtoDemo.service.StudentService;
+
+import jakarta.validation.Valid;
 @RestController //bean created and managed by spring stored is Ioc
 @RequestMapping ("/api/students" )
 public class studentContoller {
@@ -29,61 +32,42 @@ public class studentContoller {
         this.studentService=studentService;
      }
 
-    @PostMapping("/create")
-    public ResponseEntity<StudentCreateResponseDTO> createStudent(@RequestBody StudentCreateRequestDTO studentRequestDTO)
+    @PostMapping
+    public ResponseEntity<StudentCreateResponseDTO> createStudent(@Valid @RequestBody StudentCreateRequestDTO studentRequestDTO)
     {
        StudentCreateResponseDTO createdStudent= studentService.CreateStudent(studentRequestDTO);
 
        return ResponseEntity.status(201).body(createdStudent);
     }
-    @GetMapping ("/get")
-    public ResponseEntity<StudentCreateResponseDTO> getStudentById(@RequestParam Long id)
+    @GetMapping ("/{id}")
+    public ResponseEntity<StudentCreateResponseDTO> getStudentById(@PathVariable Long id)
     {
       StudentCreateResponseDTO studentresp=studentService.getStudentById(id);
-      if(studentresp==null)
-      {
-         return ResponseEntity.status(404).body(null);
-      }
+    
       return ResponseEntity.status(200).body(studentresp);
     }
-    @GetMapping ("/getAll")
+    @GetMapping 
     public ResponseEntity<List<StudentCreateResponseDTO>>getAllStudents()
     {
-      List<StudentCreateResponseDTO> studentresp=studentService.getAllStudents();
-      if(studentresp.isEmpty())
-      {
-         return ResponseEntity.status(404).body(null);
-      }
+      List<StudentCreateResponseDTO> studentresp=studentService.getAllStudents();   
       return ResponseEntity.ok(studentresp);
     }
-    @PutMapping("/update")
+    @PutMapping
     public ResponseEntity<StudentCreateResponseDTO> updateSudent(@RequestParam  Long id,@RequestBody StudentUpdateRequestDTO Student)
     {
       StudentCreateResponseDTO updatedStudent=studentService.updateStudent(id,Student);
-      if(updatedStudent==null)
-      {
-         return ResponseEntity.status(404).body(null);
-      }
       return ResponseEntity.status(200).body(updatedStudent);
     }
-    @DeleteMapping ("/delete")
+    @DeleteMapping 
     public ResponseEntity<String> deleteStudent(@RequestParam Long id)
     {
-      boolean isDeleted=studentService.deleteStudent(id);
-      if(!isDeleted)
-      {
-         return ResponseEntity.status(404).body("Student not found");
-      }
-      return ResponseEntity.status(200).body("Student deleted successfully");
+      studentService.deleteStudent(id);
+      return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
     @PatchMapping("/delete-soft")
     public ResponseEntity<String> softDeleteStudent(@RequestParam Long id){
-      Boolean isDeleted=studentService.softDeleteStudent(id);
-      if(!isDeleted)
-      {
-         return ResponseEntity.status(404).body("Student not present");
-      }
-      return ResponseEntity.ok().body("Student soft deleted successfully");
+     studentService.softDeleteStudent(id);
+      return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
     
     
