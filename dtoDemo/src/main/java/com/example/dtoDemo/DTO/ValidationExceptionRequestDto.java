@@ -3,7 +3,7 @@ package com.example.dtoDemo.DTO;
 import java.time.LocalDateTime;
 import java.util.Map;
 
-public class ValidationExceptionResponseDto {
+public class ValidationExceptionRequestDto {
     private LocalDateTime timeStamp;
     private String message;
     private int statusode;
@@ -46,7 +46,7 @@ public class ValidationExceptionResponseDto {
     public void setFieldErrors(Map<String, String> fieldErrors) {
         this.fieldErrors = fieldErrors;
     }
-    public ValidationExceptionResponseDto(LocalDateTime timeStamp, String message, int statusode, String errorName,
+    public ValidationExceptionRequestDto(LocalDateTime timeStamp, String message, int statusode, String errorName,
             String path, Map<String, String> fieldErrors) {
         this.timeStamp = timeStamp;
         this.message = message;

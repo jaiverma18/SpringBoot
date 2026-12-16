@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import com.example.dtoDemo.DTO.ExceptionResponseDto;
-import com.example.dtoDemo.DTO.ValidationExceptionResponseDto;
+import com.example.dtoDemo.DTO.ValidationExceptionRequestDto;
 
 import jakarta.servlet.http.HttpServletRequest;
 
@@ -78,13 +78,13 @@ public class GlobalExceptionHandler {
         .body(rsp);
     }
      @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<ValidationExceptionResponseDto> handleMethodArgumentNotValidException(MethodArgumentNotValidException ex, HttpServletRequest request )
+    public ResponseEntity<ValidationExceptionRequestDto> handleMethodArgumentNotValidException(MethodArgumentNotValidException ex, HttpServletRequest request )
     {       
         HashMap<String, String> fieldErrors=new HashMap<>();
         ex.getBindingResult()
         .getFieldErrors()
         .forEach(fieldError->fieldErrors.put(fieldError.getField(), fieldError.getDefaultMessage()));
-        ValidationExceptionResponseDto rsp=new ValidationExceptionResponseDto(
+        ValidationExceptionRequestDto rsp=new ValidationExceptionRequestDto(
             LocalDateTime.now(),
             "Validation failed",
             HttpStatus.BAD_REQUEST.value(),
