@@ -1,8 +1,10 @@
 package com.example.filterDemo.Filter;
 
+
+  
 import java.io.IOException;
 
-import org.springframework.core.annotation.Order;
+
 import org.springframework.stereotype.Component;
 
 import jakarta.servlet.Filter;
@@ -13,43 +15,30 @@ import jakarta.servlet.ServletResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-@Component
-@Order(2)
+// @Component
 public class AuthenticationFilter implements Filter {
-
+    
     @Override
-    public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
-            throws IOException, ServletException {
-                long startTime=System.currentTimeMillis();
-        HttpServletResponse httpResponse=(HttpServletResponse) response;
-        HttpServletRequest httpRequest=(HttpServletRequest) request;
-
-        String s=httpRequest.getHeader("token");
-        String apiKey=httpRequest.getHeader("X-api-key");
-        if(apiKey==null||!apiKey.equals("secretkey123"))
+    public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)throws IOException,ServletException
+    {
+       HttpServletRequest httpRequest
+       =(HttpServletRequest) request;
+        HttpServletResponse httpResponse
+        =(HttpServletResponse) response;
+        String token=httpRequest.getHeader("token");
+        if(!token.equals("12345"))
         {
             httpResponse.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
             httpResponse.getWriter().write(
-                "{\n" + 
-                                        "    \"message\": \"Wrong api key given\"\n" + //
+                "{\n" + //
+                                        "    \"message\" : \"Authentification failed\"\n" + //
                                         "}"
             );
             return;
         }
-        if(s==null||!s.equals("12345"))
-        {
-        httpResponse.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-        return;    
-        }
-        try{
         chain.doFilter(request,response);
-        }
-        finally
-        {
-            System.out.println("Total time taken by our api :"+(System.currentTimeMillis()-startTime));     
-        }
+       
     }
 }
 
-    
 
